@@ -1,0 +1,25 @@
+<Solution>
+  <Configurations>
+    <Platform Name="ARM64" />
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="Sierpinski Triangles/Sierpinski Triangles.vcxproj" Id="dfeafb4d-b1d1-4c74-ba2e-87b420ccfe3a" />
+  <Project Path="Barnsley Fern/Barnsley Fern.vcxproj" Id="c82ed294-369b-4c60-82c8-b1e2b232c8e8" />
+  <Project Path="Mandelbrot/Mandelbrot.vcxproj" Id="d29caeac-d95d-49ed-a3dd-0ff9dcb02013" />
+  <Project Path="Julia/Julia.vcxproj" Id="2c5af53c-9ee0-404a-b9f5-d97e2038a0cb" />
+  <Project Path="Newton Fractal/Newton Fractal.vcxproj" Id="d5f2a092-bf3b-41d8-a7bf-56b0a67f604f" />
+  <Project Path="Dragon Curve/Dragon Curve.vcxproj" Id="7b69c3e8-9179-4612-afc5-dd80c7dc440d" />
+  <Project Path="Koch Snowflake/Koch Snowflake.vcxproj" Id="9493fdad-a404-4794-b08d-939b84067c97" />
+  <Project Path="Fractal Tree/Fractal Tree.vcxproj" Id="b4db8959-3cfb-4386-9273-d4cc8a74f206" />
+  <Project Path="3D Mandelbulb/3D Mandelbulb.vcxproj" Id="d3af34d0-e1eb-4591-92d8-181edcbcd278" />
+  <Project Path="CUDA Mandelbrot/CUDA Mandelbrot.vcxproj" Id="b8d73936-ed2c-4600-92a7-1a9638be70dd" />
+  <Project Path="CUDA Julia/CUDA Julia.vcxproj" Id="d0241e6c-dcec-4d76-a5d6-2d8c6ce41e03" />
+  <Project Path="CUDA Newton Fractal/CUDA Newton Fractal.vcxproj" Id="44807911-76bc-49d1-aced-647b572c39e2" />
+  <Project Path="CUDA Dragon Curve/CUDA Dragon Curve.vcxproj" Id="99e26f50-be2d-4ed3-8a66-06e9cd7b2f43" />
+  <Project Path="CUDA Koch Snowflake/CUDA Koch Snowflake.vcxproj" Id="46572b14-9cb3-47dd-bc55-0fb29841b81f" />
+  <Project Path="CUDA Fractal Tree/CUDA Fractal Tree.vcxproj" Id="d01b3da2-d41f-499a-a1c3-2a291c83ac2f" />
+  <Project Path="CUDA 3D Mandelbulb/CUDA 3D Mandelbulb.vcxproj" Id="c218d1de-1f5a-4a90-83dd-c7cfa7ba3bc3" />
+  <Project Path="CUDA Sierpinski Triangle/CUDA Sierpinski Triangle.vcxproj" Id="ebb67b27-df7d-4bef-9167-8fd0662ecf49" />
+
+</Solution>

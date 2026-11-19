@@ -1,0 +1,8 @@
+<Project>
+  <PropertyGroup>
+	<Configuration Condition="'$(Configuration)' == ''">Debug</Configuration>
+	<Platform Condition="'$(Platform)' == ''">ARM64</Platform>
+	<OutDir>$(MSBuildThisFileDirectory)target\$(Configuration)\$(Platform)\</OutDir>
+	<IntDir>$(MSBuildThisFileDirectory)target\obj\$(MSBuildProjectName)\$(Configuration)\$(Platform)\</IntDir>
+  </PropertyGroup>
+</Project>

@@ -1,0 +1,34 @@
+# Build output
+/out/
+/target/
+[Bb]in/
+[Oo]bj/
+
+# Visual Studio workspace and user state
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Visual C++ build artifacts
+*.obj
+*.iobj
+*.ipch
+*.pdb
+*.ilk
+*.pch
+*.res
+*.tlog
+*.lastbuildstate
+*.recipe
+*.VC.db
+*.VC.VC.opendb
+*.sdf
+*.opensdf
+*.cache
+*.deps
+
+# CUDA generated files
+*.cu.obj
+*.cu.cache
