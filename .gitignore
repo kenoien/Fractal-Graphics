@@ -28,7 +28,3 @@
 *.opensdf
 *.cache
 *.deps
-
-# CUDA generated files
-*.cu.obj
-*.cu.cache

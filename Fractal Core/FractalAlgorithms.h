@@ -8,7 +8,7 @@
 
 namespace fractal
 {
-	// Shared canvas and trajectory sizing used by the CPU and CUDA fractal viewers.
+	// Shared canvas and trajectory sizing used by the fractal viewers.
 	constexpr int canvasWidth = 960;
 	constexpr int canvasHeight = 640;
 	constexpr unsigned int canvasPointCount = canvasWidth * canvasHeight;
@@ -38,12 +38,6 @@ namespace fractal
 	constexpr unsigned int pointCount = geometryPointCount;
 #endif
 
-#if defined(__CUDACC__)
-#define FRACTAL_HD __host__ __device__
-#else
-#define FRACTAL_HD
-#endif
-
 	struct Point
 	{
 		float x;
@@ -59,7 +53,7 @@ namespace fractal
 	};
 
 	// Shared xorshift generator used by Barnsley Fern (4), Dragon Curve (5), and Sierpinski Triangle (9).
-	FRACTAL_HD inline uint32_t NextRandom(uint32_t& value)
+inline uint32_t NextRandom(uint32_t& value)
 	{
 		value ^= value << 13;
 		value ^= value >> 17;
@@ -68,7 +62,7 @@ namespace fractal
 	}
 
 	// Iteration coloring shared by Mandelbrot, Julia, Newton, and 3D Mandelbulb (kinds 1-3, 8).
-	FRACTAL_HD inline uint32_t Palette(uint32_t iteration, uint32_t maximum)
+inline uint32_t Palette(uint32_t iteration, uint32_t maximum)
 	{
 		if (iteration >= maximum)
 		{
@@ -83,7 +77,7 @@ namespace fractal
 	}
 
 #if FRACTAL_KIND == 8
-	FRACTAL_HD inline float MandelbulbDistance(float x, float y, float z)
+inline float MandelbulbDistance(float x, float y, float z)
 	{
 		float zx = x;
 		float zy = y;
@@ -109,9 +103,9 @@ namespace fractal
 	}
 #endif
 
-	// Koch Snowflake point generation (kind 6), shared by its CPU and CUDA projects.
+	// Koch Snowflake point generation (kind 6).
 	#if FRACTAL_KIND == 6
-	FRACTAL_HD inline Point ComputeKochPoint(unsigned int index)
+inline Point ComputeKochPoint(unsigned int index)
 	{
 		constexpr float sqrtThreeOverTwo = 0.8660254037844386f;
 		constexpr float minimumY = -sqrtThreeOverTwo / 3.0f;
@@ -197,9 +191,9 @@ namespace fractal
 		const float y = margin + (maximumY - (startY + vectorY * sample)) * scale;
 		return { x, y, 0x00C86E1Eu };
 	}
-// Fractal Tree point generation (kind 7), shared by its CPU and CUDA projects.
+// Fractal Tree point generation (kind 7).
 #elif FRACTAL_KIND == 7
-	FRACTAL_HD inline Point ComputeTreePoint(unsigned int index)
+inline Point ComputeTreePoint(unsigned int index)
 	{
 		constexpr float branchAngle = 0.436332313f;
 		constexpr float lengthRatio = 0.72f;
@@ -233,7 +227,7 @@ namespace fractal
 	}
 // Pixel iteration for Mandelbrot (1), Julia (2), Newton (3), and 3D Mandelbulb (8).
 #elif FRACTAL_KIND <= 3 || FRACTAL_KIND == 8
-	FRACTAL_HD inline Point ComputePixel(unsigned int index)
+inline Point ComputePixel(unsigned int index)
 	{
 		const int px = static_cast<int>(index % canvasWidth);
 		const int py = static_cast<int>(index / canvasWidth);
@@ -354,9 +348,9 @@ namespace fractal
 	}
 #endif
 
-// Barnsley Fern point generation (kind 4), shared by its CPU and CUDA projects.
+// Barnsley Fern point generation (kind 4).
 #if FRACTAL_KIND == 4
-	FRACTAL_HD inline Point AdvanceState(State& state)
+inline Point AdvanceState(State& state)
 	{
 		const uint32_t choice = NextRandom(state.random) % 100u;
 		const float x = state.x;
@@ -396,9 +390,9 @@ namespace fractal
 		const float offsetY = canvasHeight - margin;
 		return { offsetX + (state.x - minX) * scale, offsetY - state.y * scale, 0x00377D14u };
 	}
-// Dragon Curve trajectory generation (kind 5), shared by its CPU and CUDA projects.
+// Dragon Curve trajectory generation (kind 5).
 #elif FRACTAL_KIND == 5
-	FRACTAL_HD inline Point AdvanceState(State& state)
+inline Point AdvanceState(State& state)
 	{
 		const float x = state.x;
 		const float y = state.y;
@@ -430,9 +424,9 @@ namespace fractal
 		return { offsetX + (state.x - minX) * scale,
 				 offsetY + (maxY - state.y) * scale, 0x00B06020u };
 	}
-// Sierpinski Triangle chaos-game point generation (kind 9), shared by its CPU and CUDA viewers.
+// Sierpinski Triangle chaos-game point generation (kind 9).
 #elif FRACTAL_KIND == 9
-	FRACTAL_HD inline Point AdvanceState(State& state)
+inline Point AdvanceState(State& state)
 	{
 		const unsigned int vertex = NextRandom(state.random) % 3u;
 		const float targetX = vertex == 0 ? 0.5f : (vertex == 1 ? 0.0f : 1.0f);
@@ -452,6 +446,4 @@ namespace fractal
 		return { offsetX + state.x * triangleWidth, offsetY + state.y * triangleHeight, 0x00416419u };
 	}
 #endif
-
-#undef FRACTAL_HD
 }
